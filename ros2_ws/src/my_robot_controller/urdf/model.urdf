@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<robot name="my_cad_model">
+  <link name="cad_root_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_controller/meshes/model.stl"/>
+      </geometry>
+      <material name="translucent_blue">
+        <!-- Blue color with 40% opacity (0.4 Alpha) -->
+        <color rgba="0.0 0.4 1.0 0.4"/>
+      </material>
+    </visual>
+  </link>
+</robot>

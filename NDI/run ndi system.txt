@@ -1,0 +1,6 @@
+source ~/miniconda3/bin/activate
+
+conda activate ndi
+
+python ndi_sensor_det.py /dev/ttyUSB0 -t 30
+
