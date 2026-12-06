@@ -59,8 +59,12 @@ class DataHandler:
                 print(f"RB_{i}: {tool}")
 
                 # status=0x01 means the tool is currently tracked.
-                # Ignore missing/untracked tools.
+                # Untracked tools keep their slot with NaN values, so ROS
+                # always gets one entry per sensor in the same order and
+                # knows WHICH sensor is missing (shape sensing uses this).
                 if tool.status != 1:
+                    positions.append([float('nan')] * 3)
+                    rotations.append([float('nan')] * 4)
                     continue
 
                 pose = tool.data

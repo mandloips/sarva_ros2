@@ -1,0 +1,146 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid (10 cm)
+      Enabled: true
+      Reference Frame: <Fixed Frame>
+      Cell Size: 0.1
+      Plane Cell Count: 20
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Names: true
+      Show Axes: true
+      Marker Scale: 0.3
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Name: Field Generator
+      Enabled: true
+      Topic:
+        Value: /fg_model
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      Value: true
+    - Class: rviz_default_plugins/InteractiveMarkers
+      Name: Calibration button (click with Interact tool)
+      Enabled: true
+      Interactive Markers Namespace: /shape_calibration
+      Show Axes: false
+      Show Descriptions: false
+      Show Visual Aids: false
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Name: Guidewire shape
+      Enabled: true
+      Topic:
+        Value: /shape/guidewire
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Shape sensors (S1 tip, S2 mid, S3 base)
+      Enabled: true
+      Topic:
+        Value: /shape/sensors
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Name: Camera 2D view (sensors)
+      Enabled: true
+      Topic:
+        Value: /camera/image_annotated
+        Depth: 2
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        # Reliable: a 640x480 bgr8 image is ~0.9 MB, split into many DDS
+        # fragments; best effort drops the whole image if any fragment is lost.
+        Reliability Policy: Reliable
+      Normalize Range: true
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Camera 3D view
+      Enabled: true
+      Topic:
+        Value: /camera/points
+        Depth: 2
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        # Reliable for the same reason as the image (large, fragmented messages)
+        Reliability Policy: Reliable
+      Color Transformer: RGB8
+      Style: Points
+      Size (Pixels): 3
+      Alpha: 1
+      Decay Time: 0
+      Position Transformer: XYZ
+      Use Fixed Frame: true
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Camera
+      Enabled: true
+      Topic:
+        Value: /camera_model
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      Value: true
+    - Class: rviz_default_plugins/PoseArray
+      Name: EMT Sensors (rel. to FG)
+      Enabled: true
+      Topic:
+        Value: /emts/trackers_pose_ndi
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      Shape: Axes
+      Axes Length: 0.04
+      Axes Radius: 0.006
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    # FG upright at the origin: 'fg_view' sits at the NDI origin (centre of
+    # the FG's visible face) with +X out of the face, +Z up.
+    Fixed Frame: fg_view
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.5
+      Focal Point:
+        X: 0.25
+        Y: 0
+        Z: 0.1
+      Name: Current View
+      Pitch: 0.35
+      Yaw: 0.9
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+    Saved: ~
+Window Geometry:
+  Height: 900
+  Width: 1400

@@ -9,11 +9,11 @@ import socket
 import json
 
 
-class AprilTagReceiverNode(Node):
+class EMTReceiverNode(Node):
 
     def __init__(self):
 
-        super().__init__('apriltag_receiver_node')
+        super().__init__('emt_receiver_node')
 
         # ------------------------------------------------------
         # Publisher
@@ -52,7 +52,7 @@ class AprilTagReceiverNode(Node):
         self.server_socket.settimeout(1.0)
 
         self.get_logger().info(
-            f"AprilTag receiver listening on "
+            f"EMT receiver listening on "
             f"{self.host}:{self.port}"
         )
 
@@ -68,7 +68,7 @@ class AprilTagReceiverNode(Node):
                 conn, addr = self.server_socket.accept()
 
                 self.get_logger().info(
-                    f"AprilTag tracker connected from {addr}"
+                    f"EMT tracker connected from {addr}"
                 )
 
                 with conn:
@@ -85,7 +85,7 @@ class AprilTagReceiverNode(Node):
                         if not line:
 
                             self.get_logger().info(
-                                "AprilTag tracker disconnected"
+                                "EMT tracker disconnected"
                             )
 
                             break
@@ -219,7 +219,7 @@ class AprilTagReceiverNode(Node):
 
         self.get_logger().info(
             f"Published {len(tracked_pose_array.poses)} "
-            f"AprilTag tracked poses"
+            f"EMT tracked poses"
         )
 
 
@@ -227,7 +227,7 @@ def main(args=None):
 
     rclpy.init(args=args)
 
-    node = AprilTagReceiverNode()
+    node = EMTReceiverNode()
 
     try:
 

@@ -9,11 +9,11 @@ import socket
 import json
 
 
-class FiducialReceiverNode(Node):
+class Cam3DReceiverNode(Node):
 
     def __init__(self):
 
-        super().__init__('fiducial_receiver_node')
+        super().__init__('cam3d_receiver_node')
 
         # ------------------------------------------------------
         # Publisher
@@ -52,7 +52,7 @@ class FiducialReceiverNode(Node):
         self.server_socket.settimeout(1.0)
 
         self.get_logger().info(
-            f"Fiducial receiver listening on "
+            f"3D camera receiver listening on "
             f"{self.host}:{self.port}"
         )
 
@@ -68,7 +68,7 @@ class FiducialReceiverNode(Node):
                 conn, addr = self.server_socket.accept()
 
                 self.get_logger().info(
-                    f"Fiducial receiver connected from {addr}"
+                    f"3D camera receiver connected from {addr}"
                 )
 
                 with conn:
@@ -85,7 +85,7 @@ class FiducialReceiverNode(Node):
                         if not line:
 
                             self.get_logger().info(
-                                "Fiducial receiver disconnected"
+                                "3D camera receiver disconnected"
                             )
 
                             break
@@ -219,7 +219,7 @@ class FiducialReceiverNode(Node):
 
         self.get_logger().info(
             f"Published {len(tracked_pose_array.poses)} "
-            f"Fiducial tracked poses"
+            f"3D camera tracked poses"
         )
 
 
@@ -227,7 +227,7 @@ def main(args=None):
 
     rclpy.init(args=args)
 
-    node = FiducialReceiverNode()
+    node = Cam3DReceiverNode()
 
     try:
 
